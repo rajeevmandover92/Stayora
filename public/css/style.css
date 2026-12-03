@@ -1,0 +1,202 @@
+html{
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body{
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.container{
+    flex: 1;
+}
+
+/* Navbar */
+.navbar{
+    height: 5rem;
+    background-color: #fff;
+}
+
+.fa-compass{
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: #222 !important;
+}
+
+
+/* Footer */
+
+.f-info-links a {
+    text-decoration: none;
+    color: #222;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-links,
+.f-info-socials {
+    width: 100%;
+}
+
+.f-info-socials i {
+    font-size: 1.2rem;
+    margin: 0 10px;
+}
+
+.f-info {
+    text-align: center;
+    min-height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cards */
+
+.listing-card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.cards-on-index:hover .card-img-top{
+    transform: scale(1.05);
+}
+
+@media (hover: none) {
+    .cards-on-index:hover .card-img-top {
+        transform: none;
+    }
+}
+
+
+.card-img-top {
+    aspect-ratio: 4 / 3;
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-body {
+    padding: 0 !important;
+}
+
+.card-text p{
+    font-weight: 400 !important;
+}
+
+.listing-link{
+    text-decoration: none;
+}
+
+.listing-img {
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+.form-control{
+    border: 0.5px solid black !important;
+}
+
+/* New Page */
+
+.add-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+.was-validated .form-control:invalid {
+    border: 2px solid #dc3545 !important;
+}
+
+.was-validated .form-control:valid {
+    border: 2px solid #198754 !important;
+}
+
+/* Show Page */
+
+.show-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.btns {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+@media (max-width: 575px) {
+    .btns {
+        padding: 0 0.75rem;
+    }
+
+    .btns a,
+    .btns form {
+        flex: 1;
+    }
+
+    .btns button {
+        width: 100%;
+    }
+}
+
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.img-label{
+    color: #E4A11B;
+}
+
+#map {
+    width: 100%;
+    height: 400px;
+}
+
+@media (max-width: 767px) {
+    #map {
+        height: 300px;
+    }
+}
+
+@media (max-width: 575px) {
+    .listing-card {
+        margin-bottom: 1.5rem;
+    }
+}
+
+
+/* New */
+
+.edit-img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+@media (max-width: 575px) {
+    .edit-submit-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575px) {
+    .new-submit-btn {
+        width: 100%;
+    }
+}

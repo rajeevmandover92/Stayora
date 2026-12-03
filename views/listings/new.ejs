@@ -1,0 +1,91 @@
+<% layout("/layouts/boilerplate"); %>
+<form action="/listings" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+    <!-- <div class="container"> -->
+        <div class="row">
+            <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+                <br><br>
+                <h1>Create a New Listing</h1>
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label><br>
+                    <input name="listing[title]" type="text" class="form-control" required>
+                    <div class="valid-feedback">
+                        Title Looks Great
+                    </div>
+                    <div class="invalid-feedback">
+                        Title should be Valid
+                    </div>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label><br>
+                    <textarea name="listing[description]" type="text" class="form-control" required></textarea>
+                    <div class="valid-feedback">
+                        Description Looks Great
+                    </div>
+                    <div class="invalid-feedback">
+                        Description should be Valid
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="Image" class="form-label">Upload Listing Image</label><br>
+                    <input name="listing[image]" type="file" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category (Select a category according to your Listing)</label>
+                    <select name="listing[category]" id="category" class="form-select form-control" required>
+                        <option value="" selected disabled>Select a category</option>
+                        <option value="Trending">Trending</option>
+                        <option value="Rooms">Rooms</option>
+                        <option value="Iconic-Cities">Iconic Cities</option>
+                        <option value="Mountains">Mountains</option>
+                        <option value="Castles">Castles</option>
+                        <option value="Amazing-Pools">Amazing Pools</option>
+                        <option value="Camping">Camping</option>
+                        <option value="Farms">Farms</option>
+                        <option value="Arctic">Arctic</option>
+                    </select>
+                </div>
+            
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="price" class="form-label">Price</label><br>
+                        <input name="listing[price]" type="text" class="form-control" required>
+                        <div class="valid-feedback">
+                            Price Looks Great
+                        </div>
+                        <div class="invalid-feedback">
+                            Price should be Valid
+                        </div>
+                    </div>
+                
+                    <div class="col-md-8 mb-3">
+                        <label for="country" class="form-label">Country</label><br>
+                        <input name="listing[country]" type="text" class="form-control" placeholder="Country" required>
+                        <div class="valid-feedback">
+                            Country Looks Great
+                        </div>
+                        <div class="invalid-feedback">
+                            Country should be Valid
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label><br>
+                    <input name="listing[location]" type="text" class="form-control" placeholder="City, State" required>
+                    <div class="valid-feedback">
+                        Location Looks Great
+                    </div>
+                    <div class="invalid-feedback">
+                        Location should be Valid
+                    </div>
+                </div>
+            
+                <button class="btn btn-dark add-btn new-submit-btn">Add</button>
+                <br><br>
+            </div>
+        </div>
+    <!-- </div> -->
+</form>

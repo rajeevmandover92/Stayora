@@ -1,0 +1,227 @@
+<% layout("/layouts/boilerplate"); %>
+
+<style>
+#filters {
+    display: flex;
+    flex-wrap: nowrap;
+    text-align: center;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: 1rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    flex: 1;
+    min-width: 0;
+}
+
+#filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter {
+    flex: 0 0 auto;
+    margin: 0;
+    opacity: 0.6;
+    min-width: 65px;
+}
+
+.filter:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.filter p {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+}
+
+.tax-toggle {
+    border: 1px solid black;
+    border-radius: 1rem;
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.tax-info{
+    display: none;
+}
+
+#filters a {
+    color: black;
+    text-decoration: none;
+}
+
+.active-category {
+    color: #000;
+    border-bottom: 2px solid #000;
+    font-weight: 700;
+    opacity: 1;
+}
+
+.filters-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-width: 0;
+}
+
+.filter-arrow {
+    border: none;
+    background: white;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 2;
+}
+
+@media (max-width: 576px) {
+    #filters {
+        justify-content: flex-start;
+        gap: 1.25rem;
+        padding: 1rem 0.5rem;
+    }
+
+    .filter {
+        min-width: 60px;
+    }
+
+    .tax-toggle {
+        display: none;
+    }
+}
+
+.filter-arrow {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    .filter-arrow {
+        display: block;
+    }
+}
+</style>
+
+
+<div class="filters-wrapper">
+    <button class="filter-arrow left-arrow" type="button">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div id="filters">
+        <a href="/listings?category=Trending" class="filter <%= category === 'Trending' ? 'active-category' : '' %>">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p>
+        </a>
+        <a href="/listings?category=Rooms" class="filter <%= category === 'Rooms' ? 'active-category' : '' %>">
+            <div><i class="fa-solid fa-city"></i></div>
+            <p>Rooms</p>
+        </a>
+        <a href="/listings?category=Iconic-Cities" class="filter <%= category === 'Iconic-Cities' ? 'active-category' : '' %>">
+            <div><i class="fa-solid fa-mountain-city"></i></div>
+            <p>Iconic Cities</p>
+        </a>
+        <a href="/listings?category=Mountains" class="filter <%= category === 'Mountains' ? 'active-category' : '' %>">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p>
+        </a>
+        <a href="/listings?category=Castles" class="filter <%= category === 'Castles' ? 'active-category' : '' %>">
+            <div><i class="fa-brands fa-fort-awesome"></i></div>
+            <p>Castles</p>
+        </a>
+        <a href="/listings?category=Amazing-Pools" class="filter <%= category === 'Amazing-Pools' ? 'active-category' : '' %>">
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Amazing Pools</p>
+        </a>
+        <a href="/listings?category=Camping" class="filter <%= category === 'Camping' ? 'active-category' : '' %>">
+            <div><i class="fa-solid fa-campground"></i></div>
+            <p>Camping</p>
+        </a>
+        <a href="/listings?category=Farms" class="filter <%= category === 'Farms' ? 'active-category' : '' %>">
+            <div><i class="fa-solid fa-seedling"></i></div>
+            <p>Farms</p>
+        </a>
+        <a href="/listings?category=Arctic" class="filter <%= category === 'Arctic' ? 'active-category' : '' %>">
+            <div><i class="fa-solid fa-snowflake"></i></div>
+            <p>Arctic</p>
+        </a>
+    
+    </div>
+    <button class="filter-arrow right-arrow" type="button">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+            <input class="form-check-input" type="checkbox" id="switchMdLabel" role="switch">
+            <label for="switchMdLabel">Display total after taxes</label>
+        </div>
+    </div>
+</div>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-2">
+    <% if(allListings.length === 0) { %>
+        <div class="text-center mt-5">
+            <h3>No listings found!</h3>
+            <p>Try searching with a different destination.</p>
+        </div>
+    <% } else { %>
+        <% for(let listing of allListings) { %>
+            <a href="/listings/<%= listing._id %>" class="listing-link">
+                <div class="card col cards-on-index listing-card">
+                    <div class="listing-img">
+                        <img
+                        src="<%= listing.image.url %>"
+                        class="card-img-top"
+                        alt="listing_image">
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b><%= listing.title %></b><br>
+                            &#8377;<%= listing.price.toLocaleString("en-IN") %> / night
+                            <i class="tax-info">&nbsp; &nbsp;+ 18% GST</i>
+                        </p>
+                    </div>
+                </div>
+            </a>
+        <% } %>
+
+    <% } %>
+</div>
+    
+<script>
+    let taxToggle = document.getElementById("switchMdLabel");
+    
+    taxToggle.addEventListener("click", () => {
+        let taxInfo = document.getElementsByClassName("tax-info");
+        for(info of taxInfo){
+            if(info.style.display != "inline"){
+                info.style.display = "inline";
+            }else{
+                info.style.display = "none"
+            }
+        }
+    })
+
+    const filters = document.querySelector("#filters");
+    const leftArrow = document.querySelector(".left-arrow");
+    const rightArrow = document.querySelector(".right-arrow");
+
+    rightArrow.addEventListener("click", () => {
+        filters.scrollBy({
+            left: 200,
+            behavior: "smooth"
+        });
+    });
+
+    leftArrow.addEventListener("click", () => {
+        filters.scrollBy({
+            left: -200,
+            behavior: "smooth"
+        });
+    });
+</script>
