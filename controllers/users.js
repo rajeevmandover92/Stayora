@@ -5,30 +5,41 @@ module.exports.renderSignupForm = (req, res) => {
     res.render("users/signup.ejs");
 };
 
+
 module.exports.signup = async (req, res, next) => {
-    try{
-        let {username, email, password} = req.body;
-        const newUser = new User({email, username});
+    try {
+        let { username, email, password } = req.body;
+
+        const newUser = new User({ email, username });
         const registeredUser = await User.register(newUser, password);
-        req.login(registeredUser, async (err) => {
-            if(err) {
+
+        req.login(registeredUser, (err) => {
+            if (err) {
                 return next(err);
             }
-            try {
-                await sendWelcomeEmail(email, username);
-                console.log("Welcome email sent successfully!");
-            } catch (emailError) {
-                console.error("Welcome email failed:", emailError);
-            }
-            req.flash("success", `Welcome to Stayora, ${username}`);
-            res.redirect("/listings"); 
-        })
 
-    } catch(e){
-        req.flash("error",e.message);
+            // Show success message
+            req.flash("success", `Welcome to Stayora, ${username}`);
+
+            // Redirect immediately
+            res.redirect("/listings");
+
+            // Send welcome email in the background
+            sendWelcomeEmail(email, username)
+                .then(() => {
+                    console.log("Welcome email sent successfully!");
+                })
+                .catch((emailError) => {
+                    console.error("Welcome email failed:", emailError);
+                });
+        });
+
+    } catch (e) {
+        req.flash("error", e.message);
         res.redirect("/signup");
     }
 };
+
 
 module.exports.renderLoginForm = (req, res) => {
     res.render("users/login.ejs");
